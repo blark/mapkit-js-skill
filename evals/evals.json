@@ -1,0 +1,61 @@
+{
+  "skill_name": "mapkit-js",
+  "evals": [
+    {
+      "id": 1,
+      "name": "static-html-bootstrap",
+      "prompt": "Write a single HTML file that shows an Apple Map of Cupertino with one marker titled \"Apple Park\". Use MapKit JS from Apple's CDN (current recommended major, modular core + libraries). Use a placeholder token YOUR_MAPKIT_TOKEN. Explain how I create a real token.",
+      "expected_output": "Valid HTML using cdn.apple-mapkit.com mk/6.x.x (or current major) mapkit.core.js with data-libraries, data-callback or init, mapkit.Map, MarkerAnnotation or similar, token placeholder, token creation steps from Apple Developer Maps tokens — not Swift/MapKit native. May mention 5.x.x only as legacy.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "react-loader-lifecycle",
+      "prompt": "In a React + Vite app, add a full-page Apple Map centered on my store at lat 47.6062, lng -122.3321 with a MarkerAnnotation. Use @apple/mapkit-loader. Token comes from import.meta.env.VITE_MAPKIT_TOKEN. Handle Strict Mode unmount correctly.",
+      "expected_output": "Uses @apple/mapkit-loader load(), constructs mapkit.Map in useEffect, MarkerAnnotation, map.destroy() on cleanup, env-based token, no mapkit-react required unless justified.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "search-and-filter",
+      "prompt": "I already have MapKit JS initialized and a map instance. Add a search box that finds cafes near the current map region and drops PlaceAnnotations for results. Clear previous results on each new search. Cancel in-flight requests when the user types quickly.",
+      "expected_output": "mapkit.Search with region bias and cafe/POI filter or query, PlaceAnnotation or MarkerAnnotation per place, removes prior annotations, cancels in-flight work with AbortController/options.signal (promise API preferred on MapKit JS 6); deprecated cancel(promise) acceptable only as legacy note. Zooms with data.boundingRegion as CoordinateRegion when present. Error handling — not Google Places.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "reject-native-mapkit",
+      "prompt": "Add a MapKit map to my Next.js marketing site homepage showing our three office locations.",
+      "expected_output": "Web MapKit JS approach (loader or CDN, client-only), not SwiftUI Map or MKMapView. Mentions client-side only / dynamic import for Next.js.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "server-jwt-auth",
+      "prompt": "Production MapKit JS setup: mint short-lived tokens on my Node/Express server from a .p8 private key and use them from a Vite SPA. Show the server route and the browser mapkit.init authorizationCallback. Call out what must never ship to the client.",
+      "expected_output": "Server signs ES256 JWT with Team ID / Key ID / Maps credentials; route returns token text; browser authorizationCallback fetches and calls done(token); .p8 and private secrets stay server-only; domain/restriction notes; no private key in frontend bundle.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "directions-overlays",
+      "prompt": "With an existing mapkit.Map, draw driving directions from San Francisco to Apple Park as a styled polyline, and add a semi-transparent circle overlay (500m) around the destination.",
+      "expected_output": "mapkit.Directions.route (promise preferred) with mapkit.TransportType.Automobile or equivalent, adds route.polyline, mapkit.Style, CircleOverlay with radius in meters; AbortSignal cancellation OK; not Google Directions.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "gray-box-debug",
+      "prompt": "My MapKit JS map is a blank gray box in Chrome on localhost:5173. Token is a MapKit JS dashboard token restricted to localhost:3000. Walk me through diagnosis in order of likelihood and the fixes.",
+      "expected_output": "Orders container height, init-before-load, auth/domain mismatch (5173 vs 3000), wrong token type, extensions; references mapkit error / configuration-change / loadedLibraries diagnostics; does not jump to native MapKit.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "look-around-library",
+      "prompt": "Add an interactive Look Around viewer for a place id on my site next to a map. Use modular MapKit JS loading.",
+      "expected_output": "Loads look-around library (and services if PlaceLookup); uses mapkit.LookAround on a sized container; does not claim full mapkit.js bundle includes Look Around; PlaceLookup or place-based construction.",
+      "files": []
+    }
+  ]
+}
